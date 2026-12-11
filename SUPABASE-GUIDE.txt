@@ -1,0 +1,41 @@
+SUPABASE GUIDE (about 10 minutes)
+
+WHAT SUPABASE DOES HERE
+Supabase does not host websites (Vercel already does that). It is a small online database + file storage.
+We use it so that changes you make in the control panel go LIVE for everyone, with no file editing and no re-uploading:
+  you edit in the panel -> press "Publish" -> Supabase stores the settings and pictures -> every visitor sees them.
+Your site stays on GitHub + Vercel. No new file format is needed: the new files are supabase-setup.sql (run once), supabase-config.js (2 lines to fill) and js/cloud.js (already wired in).
+
+STEP 1 - Create the project
+- Go to supabase.com > Dashboard > New project. Pick any name, set a database password (save it somewhere), choose the region closest to your visitors, Create. Wait about 1 minute.
+
+STEP 2 - Make your owner account
+- Left menu: Authentication > Users > Add user > Create new user.
+- Type YOUR email and a strong password. Tick "Auto Confirm User". Create.
+- Authentication > Sign In / Providers (or Settings) > turn OFF "Allow new users to sign up". This stops strangers from creating accounts.
+
+STEP 3 - Create the table and the picture storage
+- Open supabase-setup.sql in a text editor. Replace YOUR_EMAIL_HERE with the same email as step 2 (keep the quotes).
+- Supabase: SQL Editor > New query > paste the whole file > Run. It should say "Success".
+
+STEP 4 - Connect the site
+- Supabase: Project Settings > API (or "API Keys"). Copy the Project URL and the anon / publishable key.
+- Open supabase-config.js and paste them between the quotes:
+    url: "https://xxxx.supabase.co",
+    anonKey: "eyJ...  or  sb_publishable_..."
+  (These two values are meant to be public. Never paste the "service_role" / "secret" key anywhere.)
+
+STEP 5 - Put it on GitHub / Vercel
+- Replace the files in your GitHub repo with the new portfolio-site contents (index.html must be at the top level), keeping your edited supabase-config.js. Commit.
+- Vercel redeploys by itself in a minute.
+
+STEP 6 - Use it
+- Open your live site. Scroll to the contact message, tap the last word 9 times, enter the panel password.
+- Make your changes. Open the "Save" tab > "Publish (live site)" > enter the email + password from step 2 > Publish.
+- Open the site on another device: the changes are there. (Pictures you uploaded are stored in Supabase Storage > site-images.)
+
+NOTES
+- If Supabase is down or supabase-config.js is empty, the site simply shows what config.js says.
+- The first visit on a new device waits up to ~2.5 seconds at the Enter screen for the live settings.
+- Your panel password only opens the panel on screen. The real protection is your Supabase owner login: without it nobody can change anything.
+- Free Supabase projects pause after a week with no activity. Visiting the site counts, but if it ever pauses, press "Restore" in the dashboard.
